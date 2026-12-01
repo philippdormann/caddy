@@ -236,7 +236,7 @@ jobs:
 
       - name: Scan image with Trivy
         if: steps.check.outputs.rebuild == 'true'
-        uses: aquasecurity/trivy-action@38b337fff0a2f984d5be173c99e3f633438167ec # master 2026-11-05, drift reported monthly by refresh-pins (no tags upstream)
+        uses: aquasecurity/trivy-action@475ab18123c21804f6ef7a5d0f5c80d7f136cc78 # master 2026-11-05, drift reported monthly by refresh-pins (no tags upstream)
         with:
           image-ref: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ steps.version.outputs.version }}
           format: sarif
@@ -254,7 +254,7 @@ jobs:
 
       - name: Gate on fixable CRITICAL vulnerabilities
         if: steps.check.outputs.rebuild == 'true'
-        uses: aquasecurity/trivy-action@38b337fff0a2f984d5be173c99e3f633438167ec # master 2026-11-05, drift reported monthly by refresh-pins (no tags upstream)
+        uses: aquasecurity/trivy-action@475ab18123c21804f6ef7a5d0f5c80d7f136cc78 # master 2026-11-05, drift reported monthly by refresh-pins (no tags upstream)
         with:
           image-ref: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ steps.version.outputs.version }}
           format: table
